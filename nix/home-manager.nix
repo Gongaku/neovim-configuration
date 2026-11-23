@@ -4,11 +4,6 @@
 # ```nix
 #   imports = [ nvim-config.homeManagerModules.default ];
 # ```
-#
-# The neovim-nightly package is sourced directly from this flake's
-# neovim-nightly-overlay input, so no overlay needs to be applied
-# to the caller's `nixpkgs`.
-inputs:
 {
   pkgs,
   lib,
@@ -17,7 +12,6 @@ inputs:
 {
   programs.neovim = {
     enable = true;
-    package = inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default;
     plugins = import ./plugins.nix { inherit pkgs; };
     extraPackages = with pkgs; [
       # keep-sorted start

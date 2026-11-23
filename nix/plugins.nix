@@ -27,7 +27,7 @@ with pkgs.vimPlugins;
       hash = "sha256-yQGj0oGX6sJYBm67FxneGc9kURmJ5YpxkmdE2nXOQJU=";
     };
   })
-  # Tree-sitter parsers aren't bundled with the nightly build; ship them as
+  # Tree-sitter parsers aren't bundled with Neovim; ship them as
   # Nix-packaged grammars so render-markdown (html) and treesitter folds work.
   nvim-treesitter-parsers.html
   nvim-treesitter-parsers.html.associatedQuery

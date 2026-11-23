@@ -3,7 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
     flake-parts.url = "github:hercules-ci/flake-parts";
     treefmt-nix.url = "github:numtide/treefmt-nix";
     home-manager = {
@@ -26,13 +25,8 @@
       ];
 
       perSystem =
-        { pkgs, system, ... }:
+        { pkgs, ... }:
         {
-          _module.args.pkgs = import inputs.nixpkgs {
-            inherit system;
-            overlays = [ inputs.neovim-nightly-overlay.overlays.default ];
-          };
-
           packages.default = import ./nix/neovim.nix {
             inherit pkgs;
             inherit (pkgs) lib;
@@ -67,7 +61,7 @@
         };
 
       flake = {
-        homeManagerModules.default = import ./nix/home-manager.nix inputs;
+        homeManagerModules.default = ./nix/home-manager.nix;
       };
     };
 }

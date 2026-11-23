@@ -36,8 +36,8 @@ The flake exposes two outputs:
   nix run github:Gongaku/neovim-configuration
   ```
 
-- **`homeManagerModules.default`** — A Home Manager module that installs Neovim (nightly via
-  this flake’s overlay) and links this config under `~/.config/nvim/`.
+- **`homeManagerModules.default`** — A Home Manager module that installs Neovim (from the
+  caller's nixpkgs) and links this config under `~/.config/nvim/`.
 
   Add the repo as a flake input, then add the module to your Home Manager configuration:
 
